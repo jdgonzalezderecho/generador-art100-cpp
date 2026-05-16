@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador Constancias Art. 100 CPP — Fiscalía 16 Local</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<!-- PDF.js: extracción texto (se cachea offline tras primera carga) -->
+<script>
+(function(){
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  s.onload=function(){
+    if(window.pdfjsLib){
+      pdfjsLib.GlobalWorkerOptions.workerSrc=
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      window._pdfReady=true;
+    }
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+:root{
+  --navy:#003366;--navy-dark:#002244;--navy-light:#E8EEF7;
+  --red:#C8102E;--red-dark:#A00D24;
+  --gold:#D97706;--gold-bg:#FFF5E0;
+  --bg:#EEF1F7;--card:#FFFFFF;--border:#D1D9E8;
+  --text:#18243C;--muted:#6678A0;
+  --success:#0D7C4A;--success-bg:#E6F5EE;
+  --warn:#B45309;--warn-bg:#FEF3C7;
+  --ocr:#7C3AED;--ocr-bg:#F5F3FF;
+  --input-bg:#F6F8FB;--radius:8px;
+  --shadow:0 2px 8px rgba(0,30,80,.10);
+  --shadow-lg:0 6px 24px rgba(0,30,80,.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:14px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* HEADER */
+.header{background:var(--navy-dark);padding:0 20px;display:flex;align-items:center;height:54px;gap:14px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--red)}
+.hlogo{width:32px;height:32px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.htitle{color:#fff;font-size:14.5px;font-weight:600}
+.hsub{color:#8BAFD4;font-size:11px;margin-left:6px}
+.hbadge{margin-left:auto;background:rgba(200,16,46,.2);border:1px solid rgba(200,16,46,.4);color:#E8919F;padding:2px 9px;border-radius:20px;font-size:10.5px;font-family:'DM Mono',monospace;font-weight:500}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 296px;gap:16px;padding:16px;max-width:1260px;margin:0 auto}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+
+/* CARD */
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:12px}
+.card-header{padding:11px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ci{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ci.navy{background:var(--navy-light);color:var(--navy)}
+.ci.red{background:#FDEDF0;color:var(--red)}
+.ci.gold{background:var(--gold-bg);color:var(--gold)}
+.ci.green{background:var(--success-bg);color:var(--success)}
+.ci.ocr{background:var(--ocr-bg);color:var(--ocr)}
+.ctitle{font-size:12.5px;font-weight:600;color:var(--text)}
+.cbody{padding:14px 15px}
+
+/* FORM */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:3px}
+label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+input,select,textarea{background:var(--input-bg);border:1.5px solid var(--border);border-radius:6px;padding:7px 9px;font-family:'DM Sans',sans-serif;font-size:12.5px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,51,102,.09)}
+input.mono,textarea.mono{font-family:'DM Mono',monospace;font-size:11.5px}
+input.upper{text-transform:uppercase}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%236678A0' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;cursor:pointer}
+.sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:10px 0 7px;display:flex;align-items:center;gap:5px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* BUTTONS */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.btn{padding:9px 12px;border:none;border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;outline:none}
+.btn:active{transform:scale(.98)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-dark)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-green{background:#0D7C4A;color:#fff}.btn-green:hover{background:#0A6040}
+.btn-orange{background:var(--gold);color:#fff}.btn-orange:hover{background:#B45309}
+.btn-ocr{background:var(--ocr);color:#fff}.btn-ocr:hover{background:#6D28D9}
+.btn-full{grid-column:1/-1}
+.btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}.btn-outline:hover{background:var(--navy-light)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}.btn-ghost:hover{background:var(--bg)}
+.btn-sm{padding:4px 9px;font-size:11px}
+
+/* UPLOAD / DROP ZONE */
+.drop-zone{border:2px dashed var(--border);border-radius:10px;padding:24px 18px;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:var(--input-bg)}
+.drop-zone:hover,.drop-zone.over{border-color:var(--navy);background:var(--navy-light)}
+.dz-icon{font-size:30px;margin-bottom:7px;display:block}
+.dz-main{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.dz-sub{font-size:11px;color:var(--muted)}
+.dz-overlay{position:absolute;inset:0;background:rgba(255,255,255,.92);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.dz-overlay-text{font-size:12.5px;font-weight:600;color:var(--navy)}
+.prog-wrap{width:100%;height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:3px}
+.prog-bar{height:100%;background:var(--navy);border-radius:3px;transition:width .25s;width:0%}
+.prog-bar.ocr{background:var(--ocr)}
+
+/* OCR PANEL */
+.ocr-panel{background:var(--ocr-bg);border:1.5px solid #DDD6FE;border-radius:8px;padding:13px 14px;margin-top:10px}
+.ocr-panel-title{font-size:12.5px;font-weight:700;color:var(--ocr);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.ocr-panel-desc{font-size:11.5px;color:#5B21B6;line-height:1.5;margin-bottom:10px}
+.ocr-status-row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;margin-top:8px;color:var(--ocr)}
+
+/* VEHICLE CARDS */
+.vehicles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px}
+.veh-card{background:var(--input-bg);border:2px solid var(--border);border-radius:9px;padding:12px;cursor:pointer;transition:all .18s;position:relative}
+.veh-card:hover{border-color:var(--navy);box-shadow:var(--shadow-lg);background:#fff}
+.veh-card.selected{border-color:var(--success);background:var(--success-bg)}
+.veh-placa{font-family:'DM Mono',monospace;font-size:20px;font-weight:700;color:var(--navy);letter-spacing:.05em;margin-bottom:3px}
+.veh-tipo{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.05em;margin-bottom:7px}
+.veh-row{display:flex;gap:4px;font-size:11px;margin-bottom:2px}
+.veh-lbl{color:var(--muted);font-weight:600;min-width:42px}
+.veh-val{color:var(--text);font-weight:500;text-transform:uppercase}
+.veh-badge{position:absolute;top:7px;right:7px;font-size:9.5px;padding:2px 6px;border-radius:9px;font-weight:700}
+.veh-badge.high{background:var(--success-bg);color:var(--success)}
+.veh-badge.med{background:var(--warn-bg);color:var(--warn)}
+.veh-badge.low{background:#F0F0F0;color:var(--muted)}
+
+/* STATUS */
+.ext-status{border-radius:7px;padding:9px 13px;font-size:12px;font-weight:500;display:flex;align-items:flex-start;gap:7px;margin-top:9px;line-height:1.4}
+.ext-status.info{background:var(--navy-light);color:var(--navy)}
+.ext-status.success{background:var(--success-bg);color:var(--success)}
+.ext-status.warn{background:var(--warn-bg);color:var(--warn)}
+.ext-status.error{background:#FEE;color:#C00}
+.ext-status.ocr{background:var(--ocr-bg);color:var(--ocr)}
+
+/* CHIPS */
+.case-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:var(--navy-light);border-radius:18px;font-size:11px;font-weight:600;color:var(--navy);cursor:pointer;border:1.5px solid transparent;transition:all .14s;max-width:100%}
+.chip:hover{border-color:var(--navy);background:#D0DCF0}
+.chip .cl{color:var(--muted);font-size:9.5px;text-transform:uppercase;margin-right:1px}
+.chip .cv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+
+/* SIDEBAR */
+.preview-box{background:var(--navy-light);border-radius:6px;padding:11px;font-size:11.5px;line-height:1.65}
+.preview-row{display:flex;gap:5px;border-bottom:1px solid rgba(0,51,102,.10);padding:3px 0}
+.preview-row:last-child{border:none}
+.prev-label{font-weight:700;color:var(--navy);min-width:72px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.prev-val{color:var(--text);word-break:break-all;font-size:11px}
+.veh-preview{background:#F0F4FA;border-radius:6px;padding:9px;display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:10.5px;margin-top:8px}
+.vp-item{display:flex;gap:3px}.vp-label{color:var(--muted);font-weight:600;min-width:42px}.vp-val{color:var(--text);font-weight:500;text-transform:uppercase}
+
+/* HISTORY */
+.hi-item{padding:8px 11px;border:1px solid var(--border);border-radius:6px;margin-bottom:6px;cursor:pointer;transition:border-color .14s}
+.hi-item:hover{border-color:var(--navy)}
+.hi-nunc{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--navy);font-weight:500}
+.hi-info{font-size:10.5px;color:var(--muted);margin-top:1px}
+.hi-time{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* FIRMA */
+.firma-preview{width:100%;max-height:60px;object-fit:contain;border-radius:4px;border:1px solid var(--border);margin-top:6px}
+
+/* TOAST */
+#toast-ct{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:6px;z-index:9999}
+.toast{background:var(--navy-dark);color:#fff;padding:10px 15px;border-radius:var(--radius);font-size:12px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:6px;animation:tIn .2s ease;border-left:3px solid var(--navy)}
+.toast.success{border-left-color:var(--success)}.toast.error{border-left-color:var(--red)}.toast.warn{border-left-color:var(--gold)}.toast.ocr{border-left-color:var(--ocr)}
+@keyframes tIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tOut{from{opacity:1}to{opacity:0;transform:translateX(22px)}}
+
+/* MISC */
+.divider{height:1px;background:var(--border);margin:11px 0}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:18px;font-size:9.5px;font-weight:700}
+.badge-navy{background:var(--navy-light);color:var(--navy)}
+.badge-green{background:var(--success-bg);color:var(--success)}
+.badge-ocr{background:var(--ocr-bg);color:var(--ocr)}
+.doc-check{display:flex;align-items:center;gap:7px;padding:7px 11px;background:var(--success-bg);border-radius:6px;color:var(--success);font-size:11.5px;font-weight:600;margin-bottom:7px}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.spinner.dark{border:2px solid rgba(0,51,102,.15);border-top-color:var(--navy)}
+.spinner.ocr-spin{border:2px solid rgba(124,58,237,.2);border-top-color:var(--ocr)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state{text-align:center;padding:20px;color:var(--muted)}.es-icon{font-size:24px;margin-bottom:5px}.empty-state p{font-size:11.5px;line-height:1.5}
+kbd{background:#F0F4FA;border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:10px;font-family:'DM Mono',monospace;color:var(--navy)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hlogo">⚖️</div>
+  <div><span class="htitle">Generador de Constancias — Art. 100 CPP</span>
+  <span class="hsub">Fiscalía 16 Local · Santa Rosa de Cabal</span></div>
+  <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+    <span id="pdf-status-dot" style="font-size:10.5px;color:#8BAFD4"></span>
+    <div class="hbadge">FGN · Ley 906/2004</div>
+  </div>
+</div>
+
+<div class="layout">
+<div><!-- COLUMNA PRINCIPAL -->
+
+  <!-- ═══ UPLOAD + OCR ═══ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ci navy">📄</div>
+      <span class="ctitle">Auto-rellenar desde Expediente</span>
+      <span class="badge badge-navy" style="margin-left:4px">Opcional</span>
+      <span class="badge badge-ocr" style="margin-left:4px">🔍 OCR incluido</span>
+    </div>
+    <div class="cbody">
+
+      <!-- DROP ZONE -->
+      <div class="drop-zone" id="drop-zone"
+           onclick="document.getElementById('file-input').click()"
+           ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event)">
+        <div class="dz-overlay" id="dz-overlay" style="display:none">
+          <div class="spinner dark" id="dz-spinner"></div>
+          <div class="dz-overlay-text" id="dz-overlay-text">Procesando...</div>
+          <div class="prog-wrap" style="width:220px">
+            <div class="prog-bar" id="prog-bar"></div>
+          </div>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:2px" id="prog-detail"></div>
+        </div>
+        <span class="dz-icon">📎</span>
+        <div class="dz-main">Arrastre el PDF del expediente aquí o haga clic</div>
+        <div class="dz-sub">PDFs escaneados o digitales · Actas · Informes SIJIN/CTI · Providencias</div>
+      </div>
+      <input type="file" id="file-input" accept=".pdf,.txt" style="display:none" onchange="handleFile(this.files[0])">
+
+      <!-- STATUS -->
+      <div id="ext-status" style="display:none"></div>
+
+      <!-- OCR PANEL (oculto hasta detectar PDF escaneado) -->
+      <div class="ocr-panel" id="ocr-panel" style="display:none">
+        <div class="ocr-panel-title">🔍 PDF Escaneado Detectado — Se Requiere OCR</div>
+        <div class="ocr-panel-desc" id="ocr-panel-desc">
+          Este PDF no contiene texto seleccionable (es una imagen escaneada).<br>
+          El motor OCR <strong>Tesseract.js</strong> puede reconocer el texto automáticamente.<br>
+          <em>Primera vez: descarga ~12MB del idioma español (se cachea para uso offline).</em>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-ocr" onclick="startOCR()" id="ocr-btn">
+            🔍 Iniciar OCR — Reconocer Texto
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="$('ocr-panel').style.display='none';$('paste-section').open=true">
+            ✏️ Prefiero pegar el texto
+          </button>
+        </div>
+        <div class="ocr-status-row" id="ocr-status-row" style="display:none">
+          <div class="spinner ocr-spin"></div>
+          <span id="ocr-status-text"></span>
+        </div>
+      </div>
+
+      <!-- CHIPS DEL CASO -->
+      <div id="case-chips-wrap" style="display:none">
+        <div class="sec-title" style="margin-top:10px">Datos del caso — clic para aplicar al formulario</div>
+        <div class="case-chips" id="case-chips-list"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- PASTE FALLBACK -->
+      <details id="paste-section">
+        <summary style="cursor:pointer;font-size:11.5px;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:6px;user-select:none">
+          <span>📝</span><span>Alternativa — Pegar texto del expediente</span>
+          <span style="margin-left:auto;font-size:9.5px;background:var(--warn-bg);color:var(--warn);padding:1px 6px;border-radius:8px;font-weight:700">OFFLINE</span>
+        </summary>
+        <div style="margin-top:9px">
+          <p style="font-size:11px;color:var(--muted);margin-bottom:7px;line-height:1.5">
+            Abra el PDF en Acrobat/Edge/Chrome → Ctrl+A → Ctrl+C → pegue abajo.
+            Funciona 100% sin internet.
+          </p>
+          <textarea id="paste-text" class="mono" rows="5"
+            placeholder="Pegue aquí el texto del expediente...&#10;&#10;El sistema detectará: placas, NUNC, delito, juzgado y datos del vehículo."></textarea>
+          <button class="btn btn-navy" style="margin-top:7px;width:100%" onclick="extractFromPasted()">
+            🔍 Extraer datos del texto pegado
+          </button>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- ═══ VEHÍCULOS DETECTADOS ═══ -->
+  <div id="vehicle-selector" class="card" style="display:none">
+    <div class="card-header">
+      <div class="ci gold">🚗</div>
+      <span class="ctitle">Vehículos Detectados</span>
+      <span id="veh-count-badge" class="badge badge-green" style="margin-left:5px"></span>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="$('vehicle-selector').style.display='none'">✕</button>
+    </div>
+    <div class="cbody">
+      <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Seleccione el vehículo objeto de la diligencia:</p>
+      <div class="vehicles-grid" id="veh-cards"></div>
+    </div>
+  </div>
+
+  <!-- ═══ CASO ═══ -->
+  <div class="card">
+    <div class="card-header"><div class="ci navy">📁</div><span class="ctitle">Datos del Caso</span>
+      <span style="margin-left:auto;font-size:10.5px;color:var(--muted)"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> genera todo</span>
+    </div>
+    <div class="cbody">
+      <div class="g3">
+        <div class="field"><label>Fecha</label><input type="date" id="fecha"></div>
+        <div class="field"><label>Hora (Constancia)</label><input type="time" id="hora"></div>
+        <div class="field"><label>NUNC</label><input type="text" id="nunc" class="mono" placeholder="66682600000620261234" maxlength="25"></div>
+        <div class="field full">
+          <label>Delito</label>
+          <input type="text" id="delito" list="delitos-list" placeholder="Escriba o seleccione el delito...">
+          <datalist id="delitos-list">
+            <option value="Lesiones Culposas en Accidente de Tránsito">
+            <option value="Homicidio Culposo en Accidente de Tránsito">
+            <option value="Hurto de Automotores">
+            <option value="Hurto Agravado">
+            <option value="Conducción en Estado de Embriaguez">
+            <option value="Lesiones Culposas">
+            <option value="Homicidio Culposo">
+            <option value="Abuso de Confianza">
+            <option value="Estafa">
+            <option value="Tráfico de Estupefacientes">
+            <option value="Porte Ilegal de Armas de Fuego">
+            <option value="Daño en Bien Ajeno">
+            <option value="Violencia Intrafamiliar">
+          </datalist>
+        </div>
+        <div class="field full"><label>Juzgado que autoriza</label>
+          <input type="text" id="juzgado" placeholder="Juzgado Promiscuo Municipal con Funciones de Control de Garantías de La Celia (Risaralda)">
+        </div>
+        <div class="field">
+          <label>Oficio N° — Autorización Patios</label>
+          <div style="display:flex;gap:5px">
+            <input type="text" id="oficio_aut" class="mono" placeholder="0094">
+            <button class="btn btn-ghost btn-sm" title="Autocompletar siguiente oficio" onclick="autoOficio('aut')" style="flex-shrink:0;padding:0 9px">+1</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Oficio N° — Inscripción SIJIN</label>
+          <div style="display:flex;gap:5px">
+            <input type="text" id="oficio_ins" class="mono" placeholder="0099">
+            <button class="btn btn-ghost btn-sm" title="Autocompletar siguiente oficio" onclick="autoOficio('ins')" style="flex-shrink:0;padding:0 9px">+1</button>
+          </div>
+        </div>
+        <div class="field"><label>Destinatario SIJIN/Tránsito</label>
+          <input type="text" id="dest_sijin" placeholder="SIJIN AUTOMOTORES"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SOLICITANTE ═══ -->
+  <div class="card">
+    <div class="card-header"><div class="ci red">👤</div><span class="ctitle">Solicitante / Propietario</span></div>
+    <div class="cbody">
+      <div class="g3">
+        <div class="field full"><label>Nombre completo</label>
+          <input type="text" id="nombre" class="upper" placeholder="LUIS CARLOS CASTRO ARTEAGA"></div>
+        <div class="field"><label>N° Cédula</label>
+          <input type="text" id="cedula" class="mono" placeholder="9.861.435"></div>
+        <div class="field"><label>Ciudad expedición CC</label>
+          <input type="text" id="ciudad_cc" placeholder="Pereira (Risaralda)"></div>
+        <div class="field"><label>Calidad</label>
+          <select id="calidad"><option value="señor">señor</option><option value="señora">señora</option></select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ VEHÍCULO ═══ -->
+  <div class="card">
+    <div class="card-header"><div class="ci gold">🚗</div><span class="ctitle">Datos del Vehículo</span></div>
+    <div class="cbody">
+      <div class="g3">
+        <div class="field"><label>Clase</label>
+          <select id="v_clase">
+            <option value="">— Seleccionar —</option>
+            <option>AUTOMÓVIL</option><option>CAMIONETA</option><option>MOTOCICLETA</option>
+            <option>CAMIÓN</option><option>BUS</option><option>BUSETA</option>
+            <option>CAMPERO</option><option>MOTOTRICICLO</option><option>CUATRIMOTO</option>
+          </select>
+        </div>
+        <div class="field"><label>Placa</label>
+          <input type="text" id="v_placa" class="upper mono" placeholder="CVU170" maxlength="7"></div>
+        <div class="field"><label>Marca</label>
+          <input type="text" id="v_marca" class="upper" placeholder="TOYOTA"></div>
+        <div class="field"><label>Color</label>
+          <input type="text" id="v_color" class="upper" placeholder="GRIS ACERO"></div>
+        <div class="field"><label>Línea</label>
+          <input type="text" id="v_linea" class="upper" placeholder="HILUX"></div>
+        <div class="field"><label>Modelo (año)</label>
+          <input type="text" id="v_modelo" class="mono" placeholder="2008" maxlength="4"></div>
+        <div class="field"><label>N° Motor</label>
+          <input type="text" id="v_motor" class="upper mono" placeholder="6338419"></div>
+        <div class="field"><label>N° Chasis / VIN</label>
+          <input type="text" id="v_chasis" class="upper mono" placeholder="8XA33NV268004929"></div>
+        <div class="field"><label>Servicio</label>
+          <select id="v_servicio"><option>PARTICULAR</option><option>PÚBLICO</option><option>OFICIAL</option></select>
+        </div>
+        <div class="field"><label>N° Serie</label>
+          <input type="text" id="v_serie" class="upper mono" placeholder="N/A"></div>
+        <div class="field"><label>Patios — Destinatario</label>
+          <input type="text" id="pat_nombre" class="upper" placeholder="ENCARGADO PARQUEADERO"></div>
+        <div class="field"><label>Patios — Dirección</label>
+          <input type="text" id="pat_dir" placeholder="Carrera 14 con calle 39"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FIRMANTE ═══ -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ci navy">🖊️</div>
+      <span class="ctitle">Datos del Firmante</span>
+      <button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="loadPreset('f16')">F16 · Juan David</button>
+      <button class="btn btn-outline btn-sm" style="margin-left:5px" onclick="loadPreset('f13')">F13 · Asistente</button>
+    </div>
+    <div class="cbody">
+      <div class="g3">
+        <div class="field full"><label>Nombre completo</label>
+          <input type="text" id="f_nombre" class="upper"></div>
+        <div class="field full"><label>Cargo / Función</label>
+          <input type="text" id="f_cargo"></div>
+        <div class="field"><label>N° Fiscalía</label>
+          <input type="text" id="f_num" class="mono"></div>
+        <div class="field"><label>Unidad</label>
+          <input type="text" id="f_unidad"></div>
+        <div class="field"><label>Dirección</label>
+          <input type="text" id="f_dir"></div>
+        <div class="field"><label>Teléfono + Ext.</label>
+          <input type="text" id="f_tel" class="mono"></div>
+        <div class="field"><label>Correo electrónico</label>
+          <input type="text" id="f_correo" class="mono"></div>
+        <div class="field full"><label>Nombre fiscalía (texto completo)</label>
+          <input type="text" id="f_fiscalia"></div>
+        <!-- FIRMA DIGITAL -->
+        <div class="field full">
+          <label>Firma digital (imagen PNG/JPG) <span style="font-weight:400;text-transform:none;color:var(--muted)">— opcional</span></label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="file" id="firma-file" accept="image/*" style="font-size:11px" onchange="loadFirma(this)">
+            <button class="btn btn-ghost btn-sm" onclick="clearFirma()" title="Quitar firma">✕</button>
+          </div>
+          <img id="firma-preview" class="firma-preview" style="display:none" alt="Vista previa firma">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GENERAR ═══ -->
+  <div class="card">
+    <div class="card-header"><div class="ci green">📄</div><span class="ctitle">Generar Documentos</span></div>
+    <div class="cbody">
+      <div id="doc-status"></div>
+      <div class="actions">
+        <button class="btn btn-navy" onclick="gen('constancia')">📋 Constancia Entrega Provisional</button>
+        <button class="btn btn-green" onclick="gen('autorizacion')">🏢 Autorización Patios</button>
+        <button class="btn btn-orange" onclick="gen('inscripcion')">📝 Inscripción Pendiente SIJIN</button>
+        <button class="btn btn-red btn-full" onclick="gen('todos')">📦 Generar los 3 Documentos (.ZIP)</button>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;gap:7px">
+        <button class="btn btn-outline" style="flex:1;font-size:11.5px" onclick="saveForm()">💾 Guardar Borrador</button>
+        <button class="btn btn-ghost" style="flex:1;font-size:11.5px" onclick="clearForm()">🗑️ Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- SIDEBAR -->
+<div>
+  <div class="card" style="position:sticky;top:66px">
+    <div class="card-header"><div class="ci navy">👁</div><span class="ctitle">Vista Previa</span></div>
+    <div class="cbody"><div id="preview-content">
+      <div class="empty-state"><div class="es-icon">📋</div>
+        <p>Diligencie el formulario o cargue un expediente.</p></div>
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="ci red">🕐</div><span class="ctitle">Borradores</span></div>
+    <div class="cbody"><div id="history-list">
+      <div class="empty-state"><p>No hay borradores.</p></div>
+    </div></div>
+  </div>
+</div>
+</div><!-- /layout -->
+
+<div id="toast-ct"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// UTILIDADES
+// ═══════════════════════════════════════════════════════════
+const $  = id => document.getElementById(id);
+const gv = id => ($( id )?.value||'').trim();
+const gup= id => gv(id).toUpperCase();
+const X  = s  => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+function fmtFecha(s){
+  if(!s) return '___ de ___________ de ____';
+  try{const[y,m,d]=s.split('-').map(Number);return `${d} de ${MESES[m-1]} de ${y}`;}catch(e){return s;}
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRESETS Y CONFIGURACIÓN
+// ═══════════════════════════════════════════════════════════
+const PRESETS = {
+  f16:{
+    f_nombre:'JUAN DAVID GONZÁLEZ GÓMEZ', f_cargo:'Fiscal 16 Local Santa Rosa de Cabal',
+    f_num:'16', f_unidad:'Local', f_dir:'Carrera 13 # 11-59 Piso 3',
+    f_tel:'6063515117 Ext. 62627', f_correo:'juand.gonzalez@fiscalia.gov.co',
+    f_fiscalia:'FISCALÍA DIECISÉIS LOCAL',
+    pat_nombre:'ENCARGADO PARQUEADERO', pat_dir:'Carrera 14 con calle 39',
+    dest_sijin:'SIJIN AUTOMOTORES',
+  },
+  f13:{
+    f_nombre:'GABRIEL JAIME GALLEGO ALZATE', f_cargo:'Asistente de Fiscal II',
+    f_num:'13', f_unidad:'Local', f_dir:'Carrera 13 # 11-59 Piso 3',
+    f_tel:'6063515117 Ext. 62327', f_correo:'',
+    f_fiscalia:'FISCALÍA TRECE LOCAL',
+    pat_nombre:'ENCARGADO PARQUEADERO', pat_dir:'Carrera 14 con calle 39',
+    dest_sijin:'SIJIN AUTOMOTORES',
+  }
+};
+
+function loadPreset(k){
+  Object.entries(PRESETS[k]).forEach(([id,v])=>{const e=$(id);if(e)e.value=v;});
+  updatePreview();
+  toast('✅ Firmante: '+k.toUpperCase(),'success');
+}
+
+// Auto-oficio: recuerda y auto-incrementa
+function autoOficio(tipo){
+  const id='oficio_'+tipo;
+  const cur=gv(id);
+  if(!cur){
+    const last=localStorage.getItem('last_oficio_'+tipo)||'0000';
+    const next=String(parseInt(last)+1).padStart(4,'0');
+    $(id).value=next;
+  } else {
+    const next=String(parseInt(cur.replace(/\D/g,''))+1).padStart(4,'0');
+    $(id).value=next;
+  }
+  updatePreview();
+}
+
+function getData(){
+  return{
+    fecha:gv('fecha'), hora:gv('hora'),
+    nunc:gv('nunc'), delito:gv('delito'), juzgado:gv('juzgado'),
+    oficio_aut:gv('oficio_aut'), oficio_ins:gv('oficio_ins'),
+    calidad:gv('calidad')||'señor',
+    nombre:gup('nombre'), cedula:gv('cedula'), ciudad_cc:gv('ciudad_cc'),
+    dest_sijin:gup('dest_sijin')||'SIJIN AUTOMOTORES',
+    vehiculo:{
+      clase:gup('v_clase'), placa:gup('v_placa'), marca:gup('v_marca'),
+      color:gup('v_color'), linea:gup('v_linea'), modelo:gv('v_modelo'),
+      motor:gup('v_motor'), chasis:gup('v_chasis'),
+      servicio:gv('v_servicio')||'PARTICULAR', serie:gup('v_serie'),
+    },
+    pat_nombre:gup('pat_nombre')||'ENCARGADO PARQUEADERO',
+    pat_dir:gv('pat_dir')||'Carrera 14 con calle 39',
+    fiscal:{
+      nombre:gup('f_nombre'), cargo:gv('f_cargo'), num:gv('f_num'),
+      unidad:gv('f_unidad'), dir:gv('f_dir'), tel:gv('f_tel'),
+      correo:gv('f_correo'), fiscalia:gv('f_fiscalia'),
+    },
+    firmaB64: window._firmaB64||null,
+  };
+}
+
+// Firma digital
+function loadFirma(input){
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    window._firmaB64=e.target.result;
+    $('firma-preview').src=e.target.result;
+    $('firma-preview').style.display='block';
+    toast('✅ Firma cargada','success');
+  };
+  r.readAsDataURL(file);
+}
+function clearFirma(){window._firmaB64=null;$('firma-preview').style.display='none';$('firma-file').value='';}
+
+// ═══════════════════════════════════════════════════════════
+// XML HELPERS DOCX
+// ═══════════════════════════════════════════════════════════
+function RUN(t,{b=false,sz=22,clr=null,i=false,u=false}={}){
+  const rb=b?'<w:b/><w:bCs/>':'';const ri=i?'<w:i/><w:iCs/>':'';
+  const ru=u?'<w:u w:val="single"/>':'';const rc=clr?`<w:color w:val="${clr}"/>`:'';
+  return `<w:r><w:rPr>${rb}${ri}${ru}${rc}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+}
+function P(runs,{al='left',bef=0,aft=160,left=0}={}){
+  const jc=al!=='left'?`<w:jc w:val="${al}"/>`:'';
+  const ind=left?`<w:ind w:left="${left}"/>`:'';
+  const r=Array.isArray(runs)?runs.join(''):runs;
+  return `<w:p><w:pPr><w:spacing w:before="${bef}" w:after="${aft}"/>${jc}${ind}</w:pPr>${r}</w:p>`;
+}
+const PE=(a=120)=>`<w:p><w:pPr><w:spacing w:before="0" w:after="${a}"/></w:pPr></w:p>`;
+function TC(txt,{w=1800,b=false,shade=null,clr=null,al='left',vAl='center',span=1,vmS=false,vmC=false,sz=20,i=false}={}){
+  const sh=shade?`<w:shading w:val="clear" w:color="auto" w:fill="${shade}"/>`:'';
+  const va=vAl!=='top'?`<w:vAlign w:val="${vAl}"/>`:'';
+  const gs=span>1?`<w:gridSpan w:val="${span}"/>`:'';
+  const vm=vmS?'<w:vMerge w:val="restart"/>':vmC?'<w:vMerge/>':'';
+  const jc=al!=='left'?`<w:jc w:val="${al}"/>`:'';
+  const rb=b?'<w:b/><w:bCs/>':'';const ri=i?'<w:i/><w:iCs/>':'';
+  const rc=clr?`<w:color w:val="${clr}"/>`:'';
+  const inner=vmC?'<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>'
+    :`<w:p><w:pPr><w:spacing w:before="0" w:after="0"/>${jc}</w:pPr><w:r><w:rPr>${rb}${ri}${rc}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${X(String(txt||''))}</w:t></w:r></w:p>`;
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${gs}${vm}${sh}${va}<w:tcMar><w:top w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tcMar></w:tcPr>${inner}</w:tc>`;
+}
+const TR=(...c)=>`<w:tr>${c.join('')}</w:tr>`;
+function TABLE(rows,widths){
+  const tot=widths.reduce((a,b)=>a+b,0);
+  const grid=widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('');
+  const bdr='<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tblBorders>';
+  return `<w:tbl><w:tblPr><w:tblW w:w="${tot}" w:type="dxa"/>${bdr}</w:tblPr><w:tblGrid>${grid}</w:tblGrid>${rows.join('')}</w:tbl>`;
+}
+function vehicleTable(v){
+  const H=1620,V=3060;
+  return TABLE([
+    ['CLASE',v.clase,'PLACA',v.placa],['MARCA',v.marca,'COLOR',v.color],
+    ['LINEA',v.linea,'MOTOR',v.motor],['MODELO',v.modelo,'CHASIS',v.chasis],
+    ['SERVICIO',v.servicio,'SERIE',v.serie],
+  ].map(([h1,v1,h2,v2])=>TR(
+    TC(h1,{w:H,b:true,shade:'002060',clr:'FFFFFF',al:'center'}),
+    TC(v1||'',{w:V}),
+    TC(h2,{w:H,b:true,shade:'002060',clr:'FFFFFF',al:'center'}),
+    TC(v2||'',{w:V}),
+  )),[H,V,H,V]);
+}
+
+// ═══════════════════════════════════════════════════════════
+// EMPAQUETADO DOCX
+// ═══════════════════════════════════════════════════════════
+const CT_XML=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/></Types>`;
+const RELS_XML=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+const DOCRELS_XML=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/></Relationships>`;
+const STYLES_XML=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="es-CO"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+const SETTINGS_XML=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:defaultTabStop w:val="720"/></w:settings>`;
+
+function wrapDoc(body){
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1701" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+}
+async function buildDocx(body){
+  const z=new JSZip();
+  z.file('[Content_Types].xml',CT_XML); z.file('_rels/.rels',RELS_XML);
+  z.file('word/document.xml',wrapDoc(body));
+  z.file('word/_rels/document.xml.rels',DOCRELS_XML);
+  z.file('word/styles.xml',STYLES_XML); z.file('word/settings.xml',SETTINGS_XML);
+  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// GENERADORES DE DOCUMENTOS
+// ═══════════════════════════════════════════════════════════
+function genConstanciaBody(d){
+  const fecha=fmtFecha(d.fecha),hora=d.hora||'___:___',año=d.fecha?d.fecha.split('-')[0]:'2026';
+  const v=d.vehiculo,f=d.fiscal;
+  const GW=[1440,5040,2880];
+  const headerTbl=TABLE([
+    TR(TC('FGN',{w:GW[0],b:true,shade:'002060',clr:'FFFFFF',al:'center',vmS:true,vAl:'center',sz:22}),
+       TC('PROCESO INVESTIGACIÓN Y JUDICIALIZACIÓN',{w:GW[1]+GW[2],span:2,b:true,al:'center',shade:'D9E2F0',sz:20})),
+    TR(TC('',{w:GW[0],shade:'002060',vmC:true}),TC('FORMATO CONSTANCIA',{w:GW[1],b:true,sz:20}),TC('Código',{w:GW[2],b:true,sz:20})),
+    TR(TC('',{w:GW[0],shade:'002060',vmC:true}),TC('',{w:GW[1],sz:20}),TC('FGN-MP02-F-12',{w:GW[2],b:true,sz:20})),
+    TR(TC('',{w:GW[0],shade:'002060',vmC:true}),TC('Fecha emisión: 15/09/2015     Versión: 01',{w:GW[1],sz:18}),TC('Página: 1 de 1',{w:GW[2],sz:18})),
+  ],GW);
+  const cw=1170;
+  const infoTbl=TABLE([TR(
+    TC('Departamento',{w:cw,b:true,shade:'E8EEF7',sz:18}),TC('Risaralda',{w:cw,sz:18}),
+    TC('Municipio',{w:cw,b:true,shade:'E8EEF7',sz:18}),TC('Santa Rosa de Cabal',{w:cw,sz:16}),
+    TC('Fecha',{w:cw,b:true,shade:'E8EEF7',sz:18}),TC(fecha,{w:cw,sz:16}),
+    TC('Hora:',{w:cw,b:true,shade:'E8EEF7',sz:18}),TC(hora,{w:cw,sz:18}),
+  )],[cw,cw,cw,cw,cw,cw,cw,cw]);
+  let nc=['66','682','60','','',''];
+  const nr=d.nunc||'';
+  if(nr.includes('-')){const p=nr.split('-');nc=[p[0]||'66',p[1]||'682',p[2]||'60',p[3]||'',p[4]||año,p[5]||''];}
+  else if(nr.length>=14){nc=[nr.slice(0,2),nr.slice(2,5),nr.slice(5,7),nr.slice(7,12),nr.slice(12,16)||año,nr.slice(16)||''];}
+  const nw=1560;
+  const nuncTbl=TABLE([
+    TR(...nc.map(c=>TC(c,{w:nw,b:true,al:'center',shade:'EBF0F8',sz:20}))),
+    TR(TC('Dpto.',{w:nw,al:'center',sz:16,i:true}),TC('Municipio',{w:nw,al:'center',sz:16,i:true}),
+       TC('Entidad',{w:nw,al:'center',sz:16,i:true}),TC('Unidad Receptora',{w:nw,al:'center',sz:16,i:true}),
+       TC('Año',{w:nw,al:'center',sz:16,i:true}),TC('Consecutivo',{w:nw,al:'center',sz:16,i:true}))
+  ],[nw,nw,nw,nw,nw,nw]);
+  const SW=[2200,3800,1500,1860];
+  const srvTbl=TABLE([
+    TR(TC('Nombres y apellidos',{w:SW[0],b:true,shade:'E8EEF7',sz:18}),TC(f.nombre,{w:SW[1]+SW[2]+SW[3],span:3,b:true,sz:20})),
+    TR(TC('Dirección:',{w:SW[0],b:true,shade:'E8EEF7',sz:18}),TC(f.dir,{w:SW[1],sz:18}),TC('Oficina:',{w:SW[2],b:true,shade:'E8EEF7',sz:18}),TC('',{w:SW[3],sz:18})),
+    TR(TC('Departamento:',{w:SW[0],b:true,shade:'E8EEF7',sz:18}),TC('Risaralda',{w:SW[1],sz:18}),TC('Municipio:',{w:SW[2],b:true,shade:'E8EEF7',sz:18}),TC('Santa Rosa de Cabal',{w:SW[3],sz:16})),
+    TR(TC('Teléfono:',{w:SW[0],b:true,shade:'E8EEF7',sz:18}),TC(f.tel,{w:SW[1],sz:18}),TC('Correo electrónico:',{w:SW[2],b:true,shade:'E8EEF7',sz:16}),TC(f.correo,{w:SW[3],sz:16})),
+    TR(TC('Unidad',{w:SW[0],b:true,shade:'E8EEF7',sz:18}),TC(f.unidad,{w:SW[1],sz:18}),TC('No. de Fiscalía',{w:SW[2],b:true,shade:'E8EEF7',sz:18}),TC(f.num,{w:SW[3],sz:18,b:true})),
+  ],SW);
+  return[headerTbl,PE(60),infoTbl,PE(100),
+    P(RUN('1.\tCódigo único de la investigación:',{b:true,sz:22}),{bef:100,aft:80}),nuncTbl,PE(100),
+    P(RUN('2.\tDescripción del asunto (indique brevemente los motivos de la constancia):',{b:true,sz:22}),{bef:60,aft:80}),PE(60),
+    P(RUN('CONSTANCIA DE ENTREGA PROVISIONAL DE UN AUTOMOTOR',{b:true,sz:22}),{al:'center',aft:140}),PE(80),
+    P([RUN('\t\t\tEn la fecha se hace presente a este despacho ',{sz:22}),RUN(d.nombre||'_______________',{b:true,sz:22}),
+       RUN(' con el fin de hacerle ',{sz:22}),RUN('ENTREGA PROVISIONAL',{b:true,sz:22}),
+       RUN(' del vehículo que a continuación se relaciona, el cual fue autorizado por el ',{sz:22}),
+       RUN(d.juzgado||'_______________',{b:true,sz:22}),
+       RUN(', dentro de la investigación que adelanta este despacho por el delito de ',{sz:22}),
+       RUN(d.delito||'_______________',{b:true,sz:22}),RUN(':',{sz:22})],{aft:160,left:720}),
+    PE(100),vehicleTable(v),PE(120),
+    P([RUN('\t\t\tSe le informa al '+d.calidad+' ',{sz:22}),RUN(d.nombre||'_______________',{b:true,sz:22}),
+       RUN(' que el automotor ',{sz:22}),RUN('no puede ser enajenado',{b:true,sz:22,u:true}),
+       RUN(', igualmente debe ser puesto a disposición de la autoridad judicial que lo requiera, so pena de estar en curso de un delito de ',{sz:22}),
+       RUN('fraude a resolución judicial',{b:true,sz:22}),
+       RUN('.  Manifestando estar de acuerdo con lo anteriormente anotado.',{sz:22})],{aft:160,left:720}),
+    PE(80),P(RUN('3.\tDatos del servidor:',{b:true,sz:22}),{bef:80,aft:80}),srvTbl,PE(280),
+    P([RUN('FIRMA FISCAL:',{b:true,sz:22})],{aft:80}),PE(280),
+    P([RUN('FIRMA QUIEN RECIBE:',{b:true,sz:22})],{aft:80}),PE(280),
+    P(RUN('Este documento es copia del original que reposa en la Intranet. Su impresión o descarga se considera una Copia No Controlada.',{sz:18,i:true}),{aft:60}),
+  ].join('\n');
+}
+function genAutorizacionBody(d){
+  const fecha=fmtFecha(d.fecha),f=d.fiscal,v=d.vehiculo;
+  return[P([RUN(`Santa Rosa de Cabal, ${fecha}`,{sz:22})],{aft:160}),PE(80),
+    P([RUN('\t\tOficio n.° ',{sz:22}),RUN(d.oficio_aut||'_____',{b:true,sz:22})],{aft:200}),PE(80),
+    P(RUN('Señores',{sz:22}),{aft:20}),PE(40),
+    P(RUN(d.pat_nombre,{b:true,sz:22}),{aft:20}),P(RUN(d.pat_dir,{sz:22}),{aft:20}),P(RUN('Ciudad.',{sz:22}),{aft:200}),PE(80),
+    P([RUN('Asunto:\t',{b:true,i:true,sz:22}),RUN('Solicitud de entrega de un vehículo',{sz:22})],{aft:200}),PE(80),
+    P(RUN('Reciba un respetuoso saludo.',{sz:22}),{aft:200}),PE(100),
+    P([RUN('\t\t\tDe conformidad a lo ordenado por el ',{sz:22}),RUN(d.juzgado||'_______________',{b:true,sz:22}),
+       RUN(`, se solicita hacer entrega al ${d.calidad} `,{sz:22}),RUN(d.nombre||'_______________',{b:true,sz:22}),
+       RUN(' identificado con la cédula de ciudadanía n.° ',{sz:22}),RUN(d.cedula||'_______________',{b:true,sz:22}),
+       RUN(' de ',{sz:22}),RUN(d.ciudad_cc||'_______________',{sz:22}),
+       RUN(', el automotor que a continuación se relaciona:',{sz:22})],{aft:160,left:720}),
+    PE(100),vehicleTable(v),PE(120),
+    P([RUN('\t\t\tLo anterior para que obre dentro de la indagación que adelanta la ',{sz:22}),
+       RUN(f.fiscalia||`Fiscalía ${f.num} Local`,{b:true,sz:22}),
+       RUN(' por el delito de ',{sz:22}),RUN(d.delito||'_______________',{sz:22}),
+       RUN('  radicado al número único nacional ',{sz:22}),RUN(d.nunc||'_______________',{b:true,sz:22}),
+       RUN('.',{sz:22})],{aft:200,left:720}),
+    PE(300),P(RUN('Cordialmente,',{sz:22}),{aft:20}),PE(400),
+    P(RUN(f.nombre,{b:true,sz:22}),{aft:20}),P(RUN(f.cargo,{sz:22}),{aft:20}),PE(100),
+    P(RUN(f.fiscalia||`FISCALÍA ${f.num} LOCAL`,{b:true,sz:20}),{aft:20}),
+    P(RUN(`${f.dir}    SANTA ROSA DE CABAL (RISARALDA)`,{sz:20}),{aft:20}),
+    P(RUN(`TELEFONO ${f.tel}${f.correo?'    '+f.correo:''}`,{sz:20}),{aft:20}),
+  ].join('\n');
+}
+function genInscripcionBody(d){
+  const fecha=fmtFecha(d.fecha),f=d.fiscal,v=d.vehiculo;
+  return[P([RUN(`Santa Rosa de Cabal, ${fecha}`,{sz:22})],{aft:160}),PE(80),
+    P([RUN('\t\tOficio n.° ',{sz:22}),RUN(d.oficio_ins||'_____',{b:true,sz:22})],{aft:200}),PE(80),
+    P(RUN('\t\tSeñores',{sz:22}),{aft:20}),PE(40),
+    P(RUN(`\t\t${d.dest_sijin}`,{b:true,sz:22}),{aft:20}),
+    P(RUN('\t\tPereira (Risaralda)',{sz:22}),{aft:200}),PE(80),
+    P([RUN('Asunto: ',{b:true,i:true,sz:22}),RUN('\tInscripción de pendiente radicado ',{sz:22}),RUN(d.nunc||'_______________',{b:true,sz:22})],{aft:200}),PE(100),
+    P([RUN('\t\t\tDe la manera más atenta me dirijo a ustedes con el fin de solicitarle se sirva ',{sz:22}),
+       RUN('INSCRIBIR PENDIENTE, ',{b:true,sz:22}),RUN('por la ',{sz:22}),
+       RUN(f.fiscalia||`Fiscalía ${f.num} Local`,{b:true,sz:22}),
+       RUN(' de Santa Rosa de Cabal al automotor que a continuación se relaciona:',{sz:22})],{aft:160,left:720}),
+    PE(100),vehicleTable(v),PE(120),
+    P([RUN('\t\t\tLo anterior para que haga parte de la indagación que adelanta este despacho por el delito de ',{sz:22}),
+       RUN(d.delito||'_______________',{sz:22}),RUN('.',{sz:22})],{aft:200,left:720}),
+    PE(300),P(RUN('\t\t\tCordialmente,',{sz:22}),{aft:20}),PE(400),
+    P(RUN(`\t\t\t${f.nombre}`,{b:true,sz:22}),{aft:20}),P(RUN(`\t\t\t${f.cargo}`,{sz:22}),{aft:20}),PE(60),
+    P(RUN(f.fiscalia||`FISCALÍA ${f.num}`,{b:true,sz:20}),{aft:20}),
+    P(RUN('Carrera 13 No. 11-59 Piso 3 SANTA ROSA DE CABAL (RISARALDA)',{sz:20}),{aft:20}),
+    P(RUN(`TELEFONO ${f.tel}    ${f.correo}`,{sz:20}),{aft:20}),
+  ].join('\n');
+}
+
+// ═══════════════════════════════════════════════════════════
+// GENERAR Y DESCARGAR
+// ═══════════════════════════════════════════════════════════
+async function gen(type){
+  const d=getData();
+  if(!d.nunc){toast('⚠️ Ingrese el NUNC','error');return;}
+  if(!d.vehiculo.placa){toast('⚠️ Ingrese la placa del vehículo','error');return;}
+  const p=d.vehiculo.placa, ns=d.nunc.slice(-5)||d.nunc;
+  // Guardar últimos oficios
+  if(d.oficio_aut) localStorage.setItem('last_oficio_aut',d.oficio_aut.replace(/\D/g,''));
+  if(d.oficio_ins) localStorage.setItem('last_oficio_ins',d.oficio_ins.replace(/\D/g,''));
+  try{
+    setDocSt('loading');
+    if(type==='todos'){
+      const z=new JSZip();
+      z.file(`Constancia_Entrega_${p}_${ns}.docx`,await buildDocx(genConstanciaBody(d)));
+      z.file(`Autorizacion_Patios_${p}_${ns}.docx`,await buildDocx(genAutorizacionBody(d)));
+      z.file(`Inscripcion_Pendiente_${p}_${ns}.docx`,await buildDocx(genInscripcionBody(d)));
+      saveAs(await z.generateAsync({type:'blob'}),`Art100_CPP_${p}_${ns}.zip`);
+      setDocSt('done','3 documentos generados');toast('📦 ZIP generado','success');
+    }else if(type==='constancia'){
+      saveAs(await buildDocx(genConstanciaBody(d)),`Constancia_Entrega_${p}_${ns}.docx`);
+      setDocSt('done','Constancia generada');toast('📋 Constancia generada','success');
+    }else if(type==='autorizacion'){
+      saveAs(await buildDocx(genAutorizacionBody(d)),`Autorizacion_Patios_${p}_${ns}.docx`);
+      setDocSt('done','Autorización generada');toast('🏢 Autorización generada','success');
+    }else if(type==='inscripcion'){
+      saveAs(await buildDocx(genInscripcionBody(d)),`Inscripcion_SIJIN_${p}_${ns}.docx`);
+      setDocSt('done','Inscripción generada');toast('📝 Inscripción generada','success');
+    }
+    addHistory(d);
+  }catch(e){setDocSt('error');toast('❌ Error: '+e.message,'error');console.error(e);}
+}
+function setDocSt(st,msg=''){
+  const el=$('doc-status');
+  if(st==='loading') el.innerHTML=`<div style="display:flex;align-items:center;gap:7px;color:var(--navy);font-size:11.5px;margin-bottom:8px"><div class="spinner dark"></div>Generando...</div>`;
+  else if(st==='done'){el.innerHTML=`<div class="doc-check">✅ ${msg} — ${new Date().toLocaleTimeString('es-CO')}</div>`;setTimeout(()=>el.innerHTML='',5000);}
+  else if(st==='error'){el.innerHTML=`<div style="background:#FEE;color:#C00;padding:7px 11px;border-radius:6px;font-size:11.5px;margin-bottom:7px">❌ Error. Revise los datos.</div>`;setTimeout(()=>el.innerHTML='',5000);}
+}
+
+// ═══════════════════════════════════════════════════════════
+// OCR + EXTRACCIÓN DE EXPEDIENTE
+// ═══════════════════════════════════════════════════════════
+
+// Drag & Drop
+function dzOver(e){e.preventDefault();$('drop-zone').classList.add('over');}
+function dzLeave(){$('drop-zone').classList.remove('over');}
+function dzDrop(e){e.preventDefault();$('drop-zone').classList.remove('over');const f=e.dataTransfer.files[0];if(f)handleFile(f);}
+
+function handleFile(file){
+  if(!file) return;
+  const ext=file.name.split('.').pop().toLowerCase();
+  if(ext==='txt'){new FileReader().onload=ev=>processExtractedText(ev.target.result,file.name),(new FileReader()).readAsText(file,'UTF-8');}
+  else if(ext==='pdf'){loadPDFFile(file);}
+  else toast('⚠️ Use PDF o TXT','warn');
+}
+
+// ── CARGA PDF + DETECCIÓN ESCANEADO ──
+async function loadPDFFile(file){
+  showDzOverlay(true,'Extrayendo texto del PDF...');
+  setExtStatus('info','📄 Analizando: '+file.name);
+  $('ocr-panel').style.display='none';
+
+  try{
+    const buf=await file.arrayBuffer();
+    if(!window._pdfReady||!window.pdfjsLib){
+      const basic=basicPDFExtract(buf);
+      if(basic.length>80){processExtractedText(basic,file.name);}
+      else{setExtStatus('warn','⚠️ PDF.js no disponible (primera carga requiere internet). Use el texto pegado.');$('paste-section').open=true;}
+      return;
+    }
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    const total=pdf.numPages;
+    let fullText='', lastY=null;
+    for(let p=1;p<=total;p++){
+      setProgbar(Math.round(p/total*80),'%', 'normal');
+      $('dz-overlay-text').textContent=`Extrayendo texto — pág. ${p}/${total}`;
+      const page=await pdf.getPage(p);
+      const content=await page.getTextContent();
+      for(const item of content.items){
+        const y=item.transform?item.transform[5]:0;
+        if(lastY!==null&&Math.abs(y-lastY)>5) fullText+='\n';
+        fullText+=item.str+' '; lastY=y;
+      }
+      fullText+='\n\n';
+    }
+    // ¿PDF escaneado? (poco texto real)
+    const meaningful=fullText.replace(/\s+/g,'').replace(/[^a-zA-ZáéíóúñÁÉÍÓÚÑ0-9]/g,'');
+    if(meaningful.length<80){
+      setExtStatus('warn',`🖨️ "${file.name}" es un PDF escaneado (sin texto seleccionable).`);
+      $('ocr-panel-desc').innerHTML=`PDF detectado: <strong>${file.name}</strong> (${total} pág.).<br>No contiene texto seleccionable — es una imagen escaneada.<br>Tesseract.js puede reconocer el texto con OCR.<br><em>Primera vez: descarga ~12MB del idioma español (se cachea para uso offline).</em>`;
+      $('ocr-panel').style.display='block';
+      window._pendingPdf=pdf; window._pendingFileName=file.name;
+    } else {
+      processExtractedText(fullText,file.name);
+    }
+  }catch(e){
+    setExtStatus('error','❌ Error procesando PDF: '+e.message);
+    console.error(e);
+  }finally{
+    showDzOverlay(false);
+  }
+}
+
+// ── OCR CON TESSERACT.JS ──
+async function startOCR(){
+  const pdf=window._pendingPdf, fileName=window._pendingFileName;
+  if(!pdf){toast('Sin PDF pendiente','error');return;}
+  $('ocr-btn').disabled=true;
+  $('ocr-status-row').style.display='flex';
+  $('prog-bar').classList.add('ocr');
+  setProgbar(0,'%','ocr');
+  setExtStatus('ocr','🔍 Cargando motor OCR Tesseract.js...');
+
+  try{
+    const loaded=await loadTesseract();
+    if(!loaded) throw new Error('No se pudo cargar Tesseract.js — verifique su conexión a internet.');
+    const total=pdf.numPages;
+    let fullText='';
+    setExtStatus('ocr',`🔍 Reconociendo texto en ${total} página(s) con OCR (español)...`);
+
+    for(let p=1;p<=total;p++){
+      $('ocr-status-text').textContent=`Procesando página ${p} de ${total}...`;
+      setProgbar(Math.round((p-1)/total*90),'%','ocr');
+
+      // Renderizar página a canvas a alta resolución
+      const page=await pdf.getPage(p);
+      const viewport=page.getViewport({scale:2.8}); // ~200 DPI
+      const canvas=document.createElement('canvas');
+      canvas.width=viewport.width; canvas.height=viewport.height;
+      await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+
+      // OCR en español
+      const result=await Tesseract.recognize(canvas,'spa',{
+        logger:m=>{
+          if(m.status==='recognizing text'){
+            const pct=Math.round(((p-1)+m.progress)/total*90);
+            setProgbar(pct,'%','ocr');
+            $('ocr-status-text').textContent=`Pág. ${p}/${total} — ${Math.round(m.progress*100)}% reconocido`;
+          }
+        }
+      });
+      fullText+=result.data.text+'\n\n';
+      canvas.remove();
+    }
+    setProgbar(100,'%','ocr');
+    toast('🔍 OCR completo — extrayendo datos...','ocr');
+    processExtractedText(fullText,fileName+' [OCR]');
+    $('ocr-panel').style.display='none';
+
+  }catch(e){
+    setExtStatus('error','❌ Error OCR: '+e.message+'. Intente la opción de texto pegado.');
+    $('paste-section').open=true;
+    console.error(e);
+  }finally{
+    $('ocr-btn').disabled=false;
+    $('ocr-status-row').style.display='none';
+    $('prog-bar').classList.remove('ocr');
+  }
+}
+
+// Carga lazy de Tesseract.js
+function loadTesseract(){
+  if(window.Tesseract) return Promise.resolve(true);
+  return new Promise(resolve=>{
+    const s=document.createElement('script');
+    s.src='https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js';
+    s.onload=()=>resolve(true);
+    s.onerror=()=>resolve(false);
+    document.head.appendChild(s);
+  });
+}
+
+// Extracción básica offline para PDFs no comprimidos
+function basicPDFExtract(buf){
+  try{
+    const str=new TextDecoder('latin1').decode(new Uint8Array(buf));
+    let t='';
+    const r=/\(([^)\\]{2,})\)\s*(?:Tj|')/g; let m;
+    while((m=r.exec(str))!==null) t+=m[1]+' ';
+    return t.replace(/\\n/g,'\n').replace(/\\\(/g,'(').replace(/\\\)/g,')');
+  }catch(e){return '';}
+}
+
+function extractFromPasted(){
+  const txt=$('paste-text').value.trim();
+  if(!txt){toast('⚠️ Pegue el texto primero','warn');return;}
+  processExtractedText(txt,'texto pegado');
+}
+
+// ── PROCESAMIENTO CENTRAL DE TEXTO EXTRAÍDO ──
+function processExtractedText(text,source){
+  const vehicles=extractVehicles(text);
+  const caseData=extractCaseData(text);
+  const hasData=vehicles.length>0||caseData.nunc||caseData.delito||caseData.juzgado;
+  if(!hasData){
+    setExtStatus('warn',`⚠️ No se detectaron datos en "${source}". Verifique que el PDF tenga texto (o use OCR si es escaneado).`);
+    return;
+  }
+  showCaseChips(caseData);
+  if(vehicles.length>0) showVehicleSelector(vehicles);
+  const src=source.includes('[OCR]')?'OCR':'extracción directa';
+  setExtStatus('success',`✅ Completado por ${src}: ${vehicles.length} vehículo(s), ${[caseData.nunc?'NUNC':'',caseData.delito?'delito':'',caseData.juzgado?'juzgado':''].filter(Boolean).length} dato(s) del caso.`);
+}
+
+// ── EXTRACCIÓN VEHÍCULOS ──
+function extractVehicles(rawText){
+  const text=rawText.toUpperCase().replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  const found=new Map();
+  const pats=[
+    /PLACA[S]?\s*[:\-\.]\s*([A-Z]{3}[\s\-]?\d{2,3}[A-Z]?)\b/g,
+    /\bDE\s+PLACAS?\s+([A-Z]{3}[\s\-]?\d{2,3}[A-Z]?)\b/g,
+    /\bCON\s+PLACA[S]?\s+([A-Z]{3}[\s\-]?\d{2,3}[A-Z]?)\b/g,
+    /MATR[IÍ]CULA[:\s]+([A-Z]{3}[\s\-]?\d{2,3}[A-Z]?)\b/g,
+    /\bVEH[IÍ]CULO[^\n]{0,80}?([A-Z]{3}[\s\-]?\d{2,3}[A-Z]?)\b/g,
+    /\bAUTOMOTOR[^\n]{0,60}?([A-Z]{3}[\s\-]?\d{2,3}[A-Z]?)\b/g,
+  ];
+  for(const pat of pats){let m;while((m=pat.exec(text))!==null){const pl=m[1].replace(/[\s\-]/g,'');if(isValidPlate(pl)&&!found.has(pl)){const ctx=text.substring(Math.max(0,m.index-700),Math.min(text.length,m.index+700));found.set(pl,parseVehicleCtx(ctx,pl));}}}
+  if(found.size===0){
+    const bare=/\b([A-Z]{3}[\s\-]?\d{2,3}[A-Z]?)\b/g;
+    const vWords=/CAMIONETA|AUTOM[OÓ]VIL|MOTOCICLETA|CAM[IÓ]N|CAMPERO|VEHÍCULO|AUTOMOTOR|ACCIDENTE|COLISI[OÓ]N/;
+    let m;
+    while((m=bare.exec(text))!==null){
+      const pl=m[1].replace(/[\s\-]/g,'');
+      if(!isValidPlate(pl)) continue;
+      const ctx=text.substring(Math.max(0,m.index-500),Math.min(text.length,m.index+500));
+      if(vWords.test(ctx)&&!found.has(pl)) found.set(pl,parseVehicleCtx(ctx,pl));
+    }
+  }
+  return Array.from(found.values());
+}
+
+function isValidPlate(p){
+  if(!p||p.length<5||p.length>7) return false;
+  if(!/^[A-Z]{3}/.test(p)) return false;
+  if(!/\d{2,3}/.test(p.slice(3))) return false;
+  const SKIP=['CPP906','LEY906','ART100','ART310','ART244','SIJIN0','NUNC00','FGN001'];
+  return !SKIP.includes(p);
+}
+
+function parseVehicleCtx(ctx,plate){
+  function find(pats){
+    for(const p of pats){const m=ctx.match(p);if(m&&m[1])return m[1].trim().replace(/\s+/g,' ').replace(/[:\-\.]+$/,'').trim();}
+    return '';
+  }
+  const clase=find([/\bCLASE\s*[:\-]\s*([A-Z][A-Z\s]{1,20}?)(?=\s+(?:PLACA|MARCA|MOTOR|COLOR|MODELO|CHASIS|SERVICIO|\n))/,/\b(AUTOM[OÓ]VIL|CAMIONETA|MOTOCICLETA|CAM[IÓ]N|BUSETA|BUS|CAMPERO|MOTOTRICICLO|CUATRIMOTO)\b/]);
+  const marca=find([/\bMARCA\s*[:\-]\s*([A-Z][A-Z0-9\s]{1,18}?)(?=\s+(?:PLACA|COLOR|L[IÍ]NEA|MODELO|MOTOR|CHASIS|CLASE|\n))/,/\bMARCA\s*[:\-]\s*([A-Z][A-Z0-9]{2,14})/]);
+  const linea=find([/\bL[IÍ]NEA\s*[:\-]\s*([A-Z0-9][A-Z0-9\s]{1,18}?)(?=\s+(?:PLACA|MARCA|COLOR|MODELO|MOTOR|CHASIS|\n))/,/\bL[IÍ]NEA\s*[:\-]\s*([A-Z0-9]{2,14})/]);
+  const modelo=find([/\bA[NÑ]O\s*[:\-]\s*(\d{4})\b/,/\bMODELO\s*[:\-]\s*(\d{4})\b/,/\((\d{4})\)/]);
+  const color=find([/\bCOLOR\s*[:\-]\s*([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s]{1,20}?)(?=\s+(?:PLACA|MARCA|MOTOR|CLASE|CHASIS|MODELO|L[IÍ]NEA|SERVICIO|\n))/,/\bCOLOR\s*[:\-]\s*([A-ZÁÉÍÓÚÑ]{3,20})/]);
+  const motor=find([/\bMOTOR\s*[:\-#N°.]*\s*([A-Z0-9]{4,20})\b/,/\bN[ÚU]M[^\s]{0,10}\s+MOTOR[:\s]+([A-Z0-9]{4,20})/]);
+  const chasis=find([/\bCHASIS\s*[:\-#N°.]*\s*([A-Z0-9]{6,20})\b/,/\bVIN\s*[:\-]\s*([A-Z0-9]{8,20})\b/]);
+  const servicio=find([/\bSERVICIO\s*[:\-]\s*([A-Z]+)/]);
+  const serie=find([/\bSERIE\s*[:\-#N°.]*\s*([A-Z0-9]{3,20})\b/]);
+  const fields=[clase,marca,linea,modelo,color,motor,chasis].filter(Boolean).length;
+  return{placa:plate,clase,marca,linea,modelo,color,motor,chasis,servicio:servicio||'PARTICULAR',serie:serie||'N/A',confidence:fields>=5?'high':fields>=3?'med':'low'};
+}
+
+// ── EXTRACCIÓN DATOS DEL CASO ──
+function extractCaseData(rawText){
+  const text=rawText;
+  let nunc='',delito='',juzgado='';
+  for(const p of[/(?:RADICADO|NUNC?|N[ÚU]MERO\s+[ÚU]NICO)[^0-9]{0,10}(\d{14,22})/i,/\b(66\d{15,18})\b/,/\b(\d{18,22})\b/]){const m=text.match(p);if(m&&m[1]){nunc=m[1];break;}}
+  for(const p of[/POR\s+EL\s+DELITO\s+DE\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{5,80}?)(?=\.|,|\n|PREVISTO|TIPIFICADO|ART)/i,/DELITO\s+DE\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{5,80}?)(?=\.|,|\n)/i]){const m=text.match(p);if(m&&m[1]){delito=m[1].trim().replace(/\s+/g,' ');break;}}
+  for(const p of[/JUZGADO\s+[A-ZÁÉÍÓÚÑ\s]{3,60}?(?:GARANTÍAS?|CONTROL\s+DE\s+GARANTÍAS?)[A-ZÁÉÍÓÚÑ\s\(]{0,40}/i,/JUZGADO\s+[A-ZÁÉÍÓÚÑ\s]{3,60}?(?:PENAL|PROMISCUO)[A-ZÁÉÍÓÚÑ\s\(]{0,40}/i]){const m=text.match(p);if(m){juzgado=m[0].trim().replace(/\s+/g,' ').slice(0,140);break;}}
+  return{nunc,delito,juzgado};
+}
+
+// ── SELECTOR DE VEHÍCULOS ──
+function showVehicleSelector(vehicles){
+  $('veh-count-badge').textContent=vehicles.length+' vehículo(s)';
+  $('veh-cards').innerHTML=vehicles.map((v,i)=>`
+    <div class="veh-card" id="vc-${i}" onclick="selectVehicle(${i})">
+      <span class="veh-badge ${v.confidence}">${v.confidence==='high'?'✅ Completo':v.confidence==='med'?'⚡ Parcial':'⬜ Básico'}</span>
+      <div class="veh-placa">${v.placa}</div>
+      <div class="veh-tipo">${v.clase||'Clase desconocida'}</div>
+      ${v.marca?`<div class="veh-row"><span class="veh-lbl">Marca</span><span class="veh-val">${v.marca}</span></div>`:''}
+      ${v.linea?`<div class="veh-row"><span class="veh-lbl">Línea</span><span class="veh-val">${v.linea}</span></div>`:''}
+      ${v.modelo?`<div class="veh-row"><span class="veh-lbl">Año</span><span class="veh-val">${v.modelo}</span></div>`:''}
+      ${v.color?`<div class="veh-row"><span class="veh-lbl">Color</span><span class="veh-val">${v.color}</span></div>`:''}
+      ${v.motor?`<div class="veh-row"><span class="veh-lbl">Motor</span><span class="veh-val">${v.motor}</span></div>`:''}
+      ${v.chasis?`<div class="veh-row"><span class="veh-lbl">Chasis</span><span class="veh-val">${v.chasis.slice(0,16)}</span></div>`:''}
+      <button class="btn btn-navy" style="width:100%;margin-top:9px;font-size:11px">Usar este vehículo →</button>
+    </div>`).join('');
+  $('vehicle-selector').style.display='block';
+  window._extractedVehicles=vehicles;
+  setTimeout(()=>$('vehicle-selector').scrollIntoView({behavior:'smooth',block:'nearest'}),200);
+}
+
+function selectVehicle(i){
+  const v=window._extractedVehicles?.[i]; if(!v) return;
+  const map={v_placa:'placa',v_marca:'marca',v_color:'color',v_linea:'linea',v_modelo:'modelo',v_motor:'motor',v_chasis:'chasis',v_serie:'serie'};
+  Object.entries(map).forEach(([id,k])=>{const e=$(id);if(e&&v[k])e.value=v[k];});
+  if(v.clase){for(let o of $('v_clase').options){if(o.value===v.clase||o.text===v.clase){$('v_clase').value=o.value;break;}}}
+  if(v.servicio){for(let o of $('v_servicio').options){if(o.value===v.servicio){$('v_servicio').value=o.value;break;}}}
+  document.querySelectorAll('.veh-card').forEach(c=>c.classList.remove('selected'));
+  $('vc-'+i)?.classList.add('selected');
+  updatePreview();
+  toast(`🚗 Vehículo ${v.placa} aplicado`,'success');
+  setTimeout(()=>$('v_placa')?.scrollIntoView({behavior:'smooth',block:'center'}),300);
+}
+
+// ── CHIPS DEL CASO ──
+function showCaseChips(cd){
+  const chips=[];
+  if(cd.nunc) chips.push({label:'NUNC',value:cd.nunc,field:'nunc',icon:'🔢'});
+  if(cd.delito) chips.push({label:'Delito',value:cd.delito,field:'delito',icon:'⚖️'});
+  if(cd.juzgado) chips.push({label:'Juzgado',value:cd.juzgado,field:'juzgado',icon:'🏛️'});
+  if(!chips.length){$('case-chips-wrap').style.display='none';return;}
+  $('case-chips-list').innerHTML=chips.map(c=>`
+    <div class="chip" onclick="applyChip('${c.field}',this)" data-value="${X(c.value)}" title="${X(c.value)}">
+      <span>${c.icon}</span><span class="cl">${c.label}</span>
+      <span class="cv">${c.value.slice(0,38)}${c.value.length>38?'…':''}</span>
+      <span style="opacity:.5;font-size:9px;margin-left:3px">← aplicar</span>
+    </div>`).join('');
+  $('case-chips-wrap').style.display='block';
+}
+
+function applyChip(field,el){
+  const v=el.getAttribute('data-value'); const input=$(field);
+  if(input){input.value=v;input.style.borderColor='var(--success)';setTimeout(()=>input.style.borderColor='',1500);}
+  el.style.background='var(--success-bg)';el.style.borderColor='var(--success)';el.style.color='var(--success)';
+  updatePreview();toast(`✅ ${field.toUpperCase()} aplicado`,'success');
+}
+
+// HELPERS UI
+function showDzOverlay(show,msg=''){$('dz-overlay').style.display=show?'flex':'none';if(msg)$('dz-overlay-text').textContent=msg;}
+function setProgbar(val,unit,mode){const pb=$('prog-bar');pb.style.width=val+unit;pb.className='prog-bar'+(mode==='ocr'?' ocr':'');}
+function setExtStatus(type,msg){const el=$('ext-status');el.className='ext-status '+type;el.textContent=msg;el.style.display='flex';}
+
+// ═══════════════════════════════════════════════════════════
+// VISTA PREVIA
+// ═══════════════════════════════════════════════════════════
+function updatePreview(){
+  const d=getData(),v=d.vehiculo,el=$('preview-content');
+  if(!d.nunc&&!v.placa){el.innerHTML='<div class="empty-state"><div class="es-icon">📋</div><p>Diligencie el formulario o cargue un expediente.</p></div>';return;}
+  el.innerHTML=`
+    <div class="preview-box">
+      <div class="preview-row"><span class="prev-label">NUNC</span><span class="prev-val" style="font-family:'DM Mono',monospace;font-size:9.5px">${d.nunc||'—'}</span></div>
+      <div class="preview-row"><span class="prev-label">Fecha</span><span class="prev-val">${fmtFecha(d.fecha)}</span></div>
+      <div class="preview-row"><span class="prev-label">Delito</span><span class="prev-val">${d.delito||'—'}</span></div>
+      <div class="preview-row"><span class="prev-label">Solicitante</span><span class="prev-val">${d.nombre||'—'}</span></div>
+      <div class="preview-row"><span class="prev-label">CC</span><span class="prev-val">${d.cedula||'—'}</span></div>
+      <div class="preview-row"><span class="prev-label">Firmante</span><span class="prev-val">${d.fiscal.nombre||'—'}</span></div>
+    </div>
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:9px 0 5px">Vehículo</div>
+    <div class="veh-preview">
+      <div class="vp-item"><span class="vp-label">Clase</span><span class="vp-val">${v.clase||'—'}</span></div>
+      <div class="vp-item"><span class="vp-label">Placa</span><span class="vp-val" style="font-family:'DM Mono',monospace">${v.placa||'—'}</span></div>
+      <div class="vp-item"><span class="vp-label">Marca</span><span class="vp-val">${v.marca||'—'}</span></div>
+      <div class="vp-item"><span class="vp-label">Color</span><span class="vp-val">${v.color||'—'}</span></div>
+      <div class="vp-item"><span class="vp-label">Línea</span><span class="vp-val">${v.linea||'—'}</span></div>
+      <div class="vp-item"><span class="vp-label">Año</span><span class="vp-val">${v.modelo||'—'}</span></div>
+      <div class="vp-item"><span class="vp-label">Motor</span><span class="vp-val">${v.motor||'—'}</span></div>
+      <div class="vp-item"><span class="vp-label">Chasis</span><span class="vp-val">${(v.chasis||'—').slice(0,14)}</span></div>
+    </div>
+    <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap">
+      <span class="badge badge-navy">Of.Aut: ${d.oficio_aut||'—'}</span>
+      <span class="badge badge-navy">Of.Ins: ${d.oficio_ins||'—'}</span>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// HISTORIAL
+// ═══════════════════════════════════════════════════════════
+function saveForm(){
+  const d=getData();
+  if(!d.nunc){toast('⚠️ Ingrese el NUNC antes de guardar','warn');return;}
+  const h=JSON.parse(localStorage.getItem('constancias_hist')||'[]');
+  h.unshift({...d,savedAt:new Date().toISOString()});
+  if(h.length>12)h.pop();
+  localStorage.setItem('constancias_hist',JSON.stringify(h));
+  renderHistory(); toast('💾 Borrador guardado','success');
+}
+function addHistory(d){
+  const h=JSON.parse(localStorage.getItem('constancias_hist')||'[]');
+  h.unshift({...d,savedAt:new Date().toISOString()});
+  if(h.length>12)h.pop();
+  localStorage.setItem('constancias_hist',JSON.stringify(h));
+  renderHistory();
+}
+function loadDraft(i){
+  const h=JSON.parse(localStorage.getItem('constancias_hist')||'[]');
+  const e=h[i]; if(!e) return;
+  ['fecha','hora','nunc','delito','juzgado','oficio_aut','oficio_ins','nombre','cedula','ciudad_cc','dest_sijin'].forEach(id=>{const el=$(id);if(el&&e[id]!==undefined)el.value=e[id];});
+  Object.entries({v_clase:'clase',v_placa:'placa',v_marca:'marca',v_color:'color',v_linea:'linea',v_motor:'motor',v_modelo:'modelo',v_chasis:'chasis',v_servicio:'servicio',v_serie:'serie'}).forEach(([id,k])=>{const el=$(id);if(el&&e.vehiculo?.[k]!==undefined)el.value=e.vehiculo[k];});
+  Object.entries({f_nombre:'nombre',f_cargo:'cargo',f_num:'num',f_unidad:'unidad',f_dir:'dir',f_tel:'tel',f_correo:'correo',f_fiscalia:'fiscalia'}).forEach(([id,k])=>{const el=$(id);if(el&&e.fiscal?.[k]!==undefined)el.value=e.fiscal[k];});
+  ['pat_nombre','pat_dir'].forEach(id=>{const el=$(id);if(el&&e[id])el.value=e[id];});
+  if(e.calidad)$('calidad').value=e.calidad;
+  updatePreview(); toast('📂 Borrador cargado','success');
+}
+function renderHistory(){
+  const h=JSON.parse(localStorage.getItem('constancias_hist')||'[]');
+  const el=$('history-list');
+  if(!h.length){el.innerHTML='<div class="empty-state"><p>No hay borradores.</p></div>';return;}
+  el.innerHTML=h.map((e,i)=>`<div class="hi-item" onclick="loadDraft(${i})">
+    <div class="hi-nunc">${e.nunc||'—'}</div>
+    <div class="hi-info">${e.vehiculo?.placa||'?'} · ${(e.nombre||'—').slice(0,22)}</div>
+    <div class="hi-info">${(e.delito||'—').slice(0,30)}</div>
+    <div class="hi-time">${new Date(e.savedAt).toLocaleString('es-CO')}</div>
+  </div>`).join('');
+}
+function clearForm(){
+  if(!confirm('¿Limpiar todo el formulario?')) return;
+  document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.type==='select-one')el.selectedIndex=0;else el.value='';});
+  clearFirma();
+  $('vehicle-selector').style.display='none';
+  $('case-chips-wrap').style.display='none';
+  $('ext-status').style.display='none';
+  $('ocr-panel').style.display='none';
+  loadPreset('f16');
+  updatePreview();
+  toast('🗑️ Formulario limpiado','success');
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════
+function toast(msg,type='info'){
+  const ct=$('toast-ct'),t=document.createElement('div');
+  t.className='toast '+(type||'');t.textContent=msg;ct.appendChild(t);
+  setTimeout(()=>{t.style.animation='tOut .3s ease forwards';setTimeout(()=>t.remove(),300);},3200);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  loadPreset('f16');
+  $('fecha').value=new Date().toISOString().split('T')[0];
+  const n=new Date();
+  $('hora').value=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
+  $('v_serie').value='N/A';
+  // Restaurar últimos oficios
+  const la=localStorage.getItem('last_oficio_aut');
+  const li=localStorage.getItem('last_oficio_ins');
+  if(la) $('oficio_aut').value=String(parseInt(la)+1).padStart(4,'0');
+  if(li) $('oficio_ins').value=String(parseInt(li)+1).padStart(4,'0');
+  // Preview live
+  document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',updatePreview);el.addEventListener('change',updatePreview);});
+  // Ctrl+Enter → generar todos
+  document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();gen('todos');}});
+  renderHistory();updatePreview();
+  // Estado PDF.js
+  setTimeout(()=>{
+    $('pdf-status-dot').innerHTML=window._pdfReady
+      ?'<span style="color:#6EE7B7;font-size:10.5px">● PDF.js activo</span>'
+      :'<span style="color:#FCD34D;font-size:10.5px">● PDF.js offline</span>';
+  },2800);
+});
+</script>
+</body>
+</html>
